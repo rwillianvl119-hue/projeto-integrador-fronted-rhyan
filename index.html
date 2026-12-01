@@ -175,7 +175,18 @@
             <img src="assets/images/black-ops.jpg"
                  alt="Call of Duty Black Ops">
 
-            <div class="informacoes">
+<!-- preload metadata carrega apenas as informações do video inicialmente, economizando dados.-->
+<!-- preload="metadda": carrega apenas informações do video inicial, economizando dados-->
+
+<video controls preload="metadata" width="100%" poster="assets/images/black-ops.jpg">
+
+    <source src="assets/videos/video_convertido.webm" type="video/webm">
+    <source src="assets/videos/video_convertido.mp4" type="video/mp4">
+    Seu navegador não suporta vídeos.
+
+</video>
+
+             <div class="informacoes">
 
                 <h2>Call of Duty: Black Ops</h2>
 
@@ -348,6 +359,16 @@
         </p>
 
     </div>
+<script>
+    const video = document.createElement("video");
+
+    const mp4 = video.canPlayType('video/mp4; codecs="avc1.42E01E"');
+    const webm = video.canPlayType('video/webm; codecs="vp8"');
+
+    console.log("Compatibilidade dos vídeos:");
+    console.log("MP4:", mp4);
+    console.log("WebM:", webm);
+</script>
 
 </body>
 </html>
